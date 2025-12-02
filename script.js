@@ -1,5 +1,6 @@
 const reels = [
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/men/11.jpg",
     username: "speedster_01",
     isLiked: false,
@@ -11,6 +12,7 @@ const reels = [
     captionsWithHashtags: "Speed meets style. #CarShorts #FastLife #AutoVibes",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/women/22.jpg",
     username: "urban.drive",
     isLiked: true,
@@ -23,6 +25,7 @@ const reels = [
       "City lights, clean rides. #UrbanCars #NightVibes #DriveMode",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/men/33.jpg",
     username: "garage_god",
     isLiked: false,
@@ -34,6 +37,7 @@ const reels = [
     captionsWithHashtags: "Garage days. #CarMods #AutoLife #CustomBuilds",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/women/44.jpg",
     username: "ridequeen",
     isLiked: true,
@@ -46,6 +50,7 @@ const reels = [
       "Smooth like butter. #LuxuryCars #DriveAesthetic #CarGoals",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/men/55.jpg",
     username: "boosted_boy",
     isLiked: false,
@@ -57,6 +62,7 @@ const reels = [
     captionsWithHashtags: "Turbo vibes only. #BoostLife #CarAddict #VroomVroom",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/women/66.jpg",
     username: "wheelwiz",
     isLiked: true,
@@ -68,6 +74,7 @@ const reels = [
     captionsWithHashtags: "Rolling clean. #WheelPorn #AutoShots #CleanDrive",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/men/77.jpg",
     username: "nightshift_driver",
     isLiked: false,
@@ -80,6 +87,7 @@ const reels = [
       "Night drives hit different. #NightRide #CarVibes #DriveMore",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/women/88.jpg",
     username: "aesthetic_miles",
     isLiked: true,
@@ -92,6 +100,7 @@ const reels = [
       "Aesthetic on wheels. #CarAesthetic #DailyDrive #AutoMood",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/men/99.jpg",
     username: "gearhead_x",
     isLiked: false,
@@ -103,6 +112,7 @@ const reels = [
     captionsWithHashtags: "Gear up. #EngineRoar #CarCommunity #SpeedRun",
   },
   {
+    ismuted: true,
     userPfp: "https://randomuser.me/api/portraits/women/12.jpg",
     username: "motion.muse",
     isLiked: true,
@@ -116,11 +126,23 @@ const reels = [
   },
 ];
 
-var sum = "";
+var allReels = document.querySelector(".all-reels");
 
-reels.forEach(function (elem) {
-  sum = sum + `     <div class="reel">
-          <video autoplay loop muted src="${elem.video}"></video>
+function addData() {
+  var sum = "";
+  reels.forEach(function (elem, idx) {
+    // console.log(idx);
+    sum =
+      sum +
+      `<div class="reel">
+          <video autoplay loop ${elem.ismuted ? "muted" : ""} src="${
+        elem.video
+      }"></video>
+           <div class="mute" id=${idx}><h4>${
+        elem.ismuted
+          ? '<i class="ri-volume-mute-line"></i>'
+          : '<i class="ri-volume-up-line"></i>'
+      }</h4></div>
             <div class="bottom">
               <div class="user">
                 <img
@@ -129,15 +151,21 @@ reels.forEach(function (elem) {
                 />
 
                 <h4>@${elem.username}</h4>
-                <button>${elem.isFollowed?"Following":"Follow"}</button>
+                <button id=${idx} class="meow">${
+        elem.isFollowed ? "Following" : "Follow"
+      }</button>
               </div>
               <h3>
                 ${elem.captionsWithHashtags}
               </h3>
             </div>
             <div class="right">
-              <div class="like">
-                <h4> <h4>${elem.isLiked?'<i id="redlike" class="ri-heart-3-fill"></i>':'<i class="ri-heart-3-line"></i>'}</h4></h4>
+              <div id=${idx} class="like">
+                <h4>${
+                  elem.isLiked
+                    ? '<i id="redlike" class="ri-heart-3-fill"></i>'
+                    : '<i class="ri-heart-3-line"></i>'
+                }</h4>
                 <span>${elem.likeCounts}</span>
               </div>
               <div class="comment">
@@ -153,7 +181,37 @@ reels.forEach(function (elem) {
               </div>
             </div>
           </div>`;
-});
+  });
+  allReels.innerHTML = sum;
+}
 
-var allReels = document.querySelector(".all-reels");
-allReels.innerHTML = sum;
+addData();
+allReels.addEventListener("click", function (dets) {
+  if (dets.target.className == "like") {
+    if (!reels[dets.target.id].isLiked) {
+      reels[dets.target.id].likeCounts++;
+      reels[dets.target.id].isLiked = true;
+    } else {
+      reels[dets.target.id].likeCounts--;
+      reels[dets.target.id].isLiked = false;
+    }
+    addData();
+  }
+  if (dets.target.className == "meow") {
+    if (!reels[dets.target.id].isFollowed) {
+      reels[dets.target.id].isFollowed = true;
+    } else {
+      reels[dets.target.id].isFollowed = false;
+    }
+    addData();
+  }
+  if (dets.target.className == "mute") {
+    if (reels[dets.target.id].ismuted) {
+      reels[dets.target.id].ismuted = false;
+    } else {
+      reels[dets.target.id].ismuted = true;
+    }
+    addData();
+  }
+});
+console.log(reels);
